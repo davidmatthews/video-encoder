@@ -27,8 +27,11 @@ RUN mkdir -p /etc/apt/keyrings && \
     apt-get update && \
     apt-get install -y --no-install-recommends mkvtoolnix && \
     rm -rf /var/lib/apt/lists/*
-    
 RUN mkvmerge --version
+
+# Rclone installation
+RUN curl https://rclone.org/install.sh | bash
+RUN rclone --version
 
 WORKDIR /work
 CMD ["bash"]

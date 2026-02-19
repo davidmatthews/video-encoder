@@ -61,5 +61,15 @@ RUN AB_AV1_VERSION=$(curl -s https://api.github.com/repos/alexheretic/ab-av1/rel
 
 RUN ab-av1 --version
 
-WORKDIR /work
-CMD ["bash"]
+# Create a non-root user
+RUN useradd -m encoder
+
+COPY app /app
+RUN chmod +x /app/*.sh
+
+# Set ephemeral working directory
+WORKDIR /tmp
+
+USER encoder
+
+ENTRYPOINT ["/app/entrypoint.sh"]
